@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marti15150 Web Engine</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="home-mode">
+
+<div id="home-view">
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="assets/images/logo.png" alt="">
+      <span>Marti15150 Web Engine</span>
+    </div>
+    <p class="hero">Create amazing projects and bring your ideas to life(kind of)...</p>
+  </header>
+
+  <main class="main">
+    <div class="section-top">
+      <div>
+        <h2 class="section-title">My Projects</h2>
+        <button class="view-all" type="button" data-soon>View All</button>
+      </div>
+      <div class="tools">
+        <button class="tool" type="button" id="search-btn">
+          <img src="assets/icons/search.png" alt="">
+          Search
+        </button>
+        <button class="tool" type="button" id="import-btn">
+          <img src="assets/icons/import.png" alt="">
+          Import
+        </button>
+      </div>
+    </div>
+
+    <div class="grid" id="projects">
+      <button class="card card-new" type="button" id="new-project">
+        <img class="plus" src="assets/icons/plus.png" alt="">
+        <span>New Project</span>
+      </button>
+    </div>
+  </main>
+
+  <input type="file" id="import-file" accept=".m15w" hidden>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h3 id="dialog-title">Create a project</h3>
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close">
+          <img src="assets/icons/close.png" alt="">
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label for="project-name">Give your project a name</label>
+        <input id="project-name" type="text" placeholder="Name..." maxlength="30" autocomplete="off">
+        <p class="field-error" id="field-error" hidden>Write a name first</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="create-btn" type="button" id="create-btn">
+          <span>Create</span>
+          <img src="assets/icons/check.png" alt="">
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="editor-view" hidden>
+  <header class="topbar">
+    <a class="topbar-brand" href="#home">
+      <img class="logo" src="assets/images/logo.png" alt="">
+      <span>Marti15150 Web Engine</span>
+    </a>
+    <a class="home-link" href="#home" aria-label="Home">
+      <img class="px" src="assets/icons/home.png" width="30" height="24" alt="">
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside class="sim-panel">
+      <div class="sim">
+        <div class="sim-frame">
+          <div class="sim-screen" id="sim-screen">
+            <canvas id="sim-canvas" width="160" height="120"></canvas>
+          </div>
+        </div>
+        <div class="sim-bar">
+          <button class="sim-btn" type="button" aria-label="Stop" data-soon>
+            <img class="px" src="assets/icons/stop.png" width="17" height="19" alt="">
+          </button>
+          <button class="sim-btn" type="button" aria-label="Restart" data-soon>
+            <img class="px" src="assets/icons/restart.png" width="19" height="21" alt="">
+          </button>
+          <button class="sim-btn" type="button" aria-label="Fullscreen" id="sim-fullscreen">
+            <img class="px" src="assets/icons/fullscreen.png" width="25" height="24" alt="">
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="tabs-panel">
+      <div class="tab-search">
+        <input id="tab-search" type="text" placeholder="Search..." autocomplete="off">
+        <img class="px" src="assets/icons/search-small.png" width="19" height="18" alt="">
+      </div>
+      <button class="tab active" type="button" data-tab="sprites">
+        <span class="tab-bar"></span>
+        <img class="px" src="assets/icons/sprites.png" width="25" height="29" alt="">
+        <span>Sprites</span>
+      </button>
+    </nav>
+
+    <section class="workspace" id="workspace"></section>
+  </div>
+
+  <footer class="bottombar">
+    <button class="download-btn" type="button" id="download-btn">Download</button>
+
+    <div class="name-box">
+      <input id="editor-name" type="text" placeholder="Name..." maxlength="30" autocomplete="off">
+      <button class="save-btn" type="button" id="save-name" aria-label="Save name">
+        <img class="px" src="assets/icons/save.png" width="20" height="20" alt="">
+      </button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="tool-group">
+      <button class="tool-btn" type="button" aria-label="Undo" data-soon>
+        <img class="px" src="assets/icons/undo.png" width="25" height="25" alt="">
+      </button>
+      <button class="tool-btn" type="button" aria-label="Redo" data-soon>
+        <img class="px" src="assets/icons/redo.png" width="29" height="22" alt="">
+      </button>
+    </div>
+    <div class="tool-group">
+      <button class="tool-btn" type="button" aria-label="Zoom out" data-soon>
+        <img class="px" src="assets/icons/zoom-out.png" width="31" height="26" alt="">
+      </button>
+      <button class="tool-btn" type="button" aria-label="Zoom in" data-soon>
+        <img class="px" src="assets/icons/zoom-in.png" width="32" height="30" alt="">
+      </button>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/m15w.js"></script>
+<script type="module" src="js/home.js"></script>
+<script type="module" src="js/editor.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
