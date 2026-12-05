@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marti15150 Web Engine</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="home-mode">
+
+<div id="home-view">
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="assets/images/logo.png" alt="">
+      <span>Marti15150 Web Engine</span>
+    </div>
+    <p class="hero">Create amazing projects and bring your ideas to life(kind of)...</p>
+  </header>
+
+  <main class="main">
+    <div class="section-top">
+      <div>
+        <h2 class="section-title">My Projects</h2>
+        <button class="view-all" type="button" data-soon>View All</button>
+      </div>
+      <div class="tools">
+        <button class="tool" type="button" data-soon>
+          <img src="assets/icons/search.png" alt="">
+          Search
+        </button>
+        <button class="tool" type="button" id="import-btn">
+          <img src="assets/icons/import.png" alt="">
+          Import
+        </button>
+      </div>
+    </div>
+
+    <div class="grid" id="projects">
+      <button class="card card-new" type="button" id="new-project">
+        <img class="plus" src="assets/icons/plus.png" alt="">
+        <span>New Project</span>
+      </button>
+    </div>
+  </main>
+
+  <input type="file" id="import-file" accept=".m15w" hidden>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h3 id="dialog-title">Create a project</h3>
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close">
+          <img src="assets/icons/close.png" alt="">
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label for="project-name">Give your project a name</label>
+        <input id="project-name" type="text" placeholder="Name..." maxlength="30" autocomplete="off">
+        <p class="field-error" id="field-error" hidden>Write a name first</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="create-btn" type="button" id="create-btn">
+          <span>Create</span>
+          <img src="assets/icons/check.png" alt="">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="confirm-overlay" hidden>
+    <div class="dialog dialog-small" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="dialog-head">
+        <h3 id="confirm-title">Delete project</h3>
+        <button class="dialog-close" type="button" id="confirm-close" aria-label="Close">
+          <img src="assets/icons/close.png" alt="">
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p class="confirm-text">Delete <span id="confirm-name"></span>? This can't be undone.</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn-cancel" type="button" id="confirm-cancel">Cancel</button>
+        <button class="btn-delete" type="button" id="confirm-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="editor-view" hidden>
+  <header class="topbar">
+    <a class="topbar-brand" href="#home">
+      <img class="logo" src="assets/images/logo.png" alt="">
+      <span>Marti15150 Web Engine</span>
+    </a>
+    <div class="mode-tabs" id="mode-tabs">
+      <button type="button" class="mode-tab active" data-mode="code" id="mode-code">Code</button>
+      <button type="button" class="mode-tab" data-mode="assets" id="mode-assets">Assets</button>
+    </div>
+    <button class="paint-open" type="button" id="paint-open">Image Editor</button>
+    <a class="home-link" href="#home" aria-label="Home">
+      <img class="px" src="assets/icons/home.png" width="30" height="24" alt="">
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside class="sim-panel">
+      <div class="sim">
+        <div class="sim-frame">
+          <div class="sim-screen" id="sim-screen">
+            <canvas id="sim-canvas" width="160" height="120"></canvas>
+          </div>
+        </div>
+        <div class="sim-bar">
+          <button class="sim-btn" type="button" aria-label="Start" id="sim-toggle">
+            <img class="px" id="sim-toggle-icon" src="assets/icons/play.png" width="17" height="19" alt="">
+          </button>
+          <button class="sim-btn" type="button" aria-label="Restart" id="sim-restart">
+            <img class="px" src="assets/icons/restart.png" width="19" height="21" alt="">
+          </button>
+          <button class="sim-btn" type="button" aria-label="Preview" id="sim-preview">
+            <img class="px" src="assets/icons/fullscreen.png" width="25" height="24" alt="">
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="tabs-panel">
+      <div class="tab-search">
+        <input id="tab-search" type="text" placeholder="Search..." autocomplete="off">
+        <img class="px" src="assets/icons/search-small.png" width="19" height="18" alt="">
+      </div>
+      <div class="tab-list" id="tab-list"></div>
+    </nav>
+
+    <section class="workspace" id="workspace">
+      <div id="blockly-div"></div>
+      <div id="assets-panel" class="assets-panel" hidden>
+        <div class="assets-toolbar">
+          <button type="button" class="create-btn" id="assets-new">+ New image</button>
+        </div>
+        <div class="assets-grid" id="assets-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="bottombar">
+    <button class="download-btn" type="button" id="download-btn">Download</button>
+
+    <div class="name-box">
+      <input id="editor-name" type="text" placeholder="Name..." maxlength="30" autocomplete="off">
+      <button class="save-btn" type="button" id="save-name" aria-label="Save name">
+        <img class="px" src="assets/icons/save.png" width="20" height="20" alt="">
+      </button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="tool-group">
+      <button class="tool-btn" type="button" aria-label="Undo" id="undo-btn">
+        <img class="px" src="assets/icons/undo.png" width="25" height="25" alt="">
+      </button>
+      <button class="tool-btn" type="button" aria-label="Redo" id="redo-btn">
+        <img class="px" src="assets/icons/redo.png" width="29" height="22" alt="">
+      </button>
+    </div>
+    <div class="tool-group">
+      <button class="tool-btn" type="button" aria-label="Zoom out" id="zoom-out-btn">
+        <img class="px" src="assets/icons/zoom-out.png" width="31" height="26" alt="">
+      </button>
+      <button class="tool-btn" type="button" aria-label="Zoom in" id="zoom-in-btn">
+        <img class="px" src="assets/icons/zoom-in.png" width="32" height="30" alt="">
+      </button>
+    </div>
+  </footer>
+
+  <div class="overlay" id="paint-overlay" hidden>
+    <div class="dialog paint-dialog" role="dialog" aria-modal="true" aria-labelledby="paint-title">
+      <div class="dialog-head">
+        <h3 id="paint-title">Image Editor</h3>
+        <button class="dialog-close" type="button" id="paint-close" aria-label="Close"><img src="assets/icons/close.png" alt=""></button>
+      </div>
+      <div class="paint-body">
+        <div class="paint-toolbar">
+          <div class="paint-tools" id="paint-tools">
+            <button type="button" class="paint-tool active" data-tool="pencil" title="Pencil"><img src="assets/icons/tool-pencil.png" width="20" height="20" alt=""></button>
+            <button type="button" class="paint-tool" data-tool="eraser" title="Eraser"><img src="assets/icons/tool-eraser.png" width="20" height="20" alt=""></button>
+            <button type="button" class="paint-tool" data-tool="fill" title="Fill bucket"><img src="assets/icons/tool-fill.png" width="20" height="20" alt=""></button>
+            <button type="button" class="paint-tool" data-tool="picker" title="Color picker"><img src="assets/icons/tool-picker.png" width="20" height="20" alt=""></button>
+          </div>
+          <div class="paint-palette" id="paint-palette"></div>
+          <input id="paint-color" type="color" value="#ffffff" title="Custom color">
+        </div>
+        <div class="paint-main">
+          <canvas id="paint-canvas" width="16" height="16"></canvas>
+        </div>
+        <div class="paint-meta">
+          <label>Name <input id="paint-name" value="mySprite" maxlength="24"></label>
+          <label>Mode
+            <select id="paint-mode">
+              <option value="sprite">Sprite</option>
+              <option value="background">Background</option>
+              <option value="tilemap">Tilemap</option>
+            </select>
+          </label>
+          <label>Size
+            <select id="paint-size">
+              <option value="16">16 × 16</option>
+              <option value="32">32 × 32</option>
+              <option value="64">64 × 64</option>
+              <option value="160x120">160 × 120 (screen)</option>
+            </select>
+          </label>
+        </div>
+        <div class="paint-actions">
+          <button type="button" id="paint-clear">Clear</button>
+          <button type="button" class="create-btn" id="paint-save">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="preview-overlay" hidden>
+    <div class="preview-frame" id="preview-frame">
+      <div class="preview-screen">
+        <canvas id="preview-canvas" width="160" height="120"></canvas>
+      </div>
+      <div class="preview-controls">
+        <button class="sim-btn" type="button" aria-label="Playtest" id="preview-play">
+          <img class="px" id="preview-play-icon" src="assets/icons/play.png" width="17" height="19" alt="">
+        </button>
+        <button class="sim-btn" type="button" aria-label="Restart" id="preview-restart">
+          <img class="px" src="assets/icons/restart.png" width="19" height="21" alt="">
+        </button>
+      </div>
+      <button class="preview-close" type="button" id="preview-close" aria-label="Close preview">
+        <img class="px" src="assets/icons/preview-x.png" width="8" height="10" alt="">
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay" id="prompt-overlay" hidden>
+    <div class="dialog dialog-small" role="dialog" aria-modal="true" aria-labelledby="prompt-title">
+      <div class="dialog-head">
+        <h3 id="prompt-title"></h3>
+        <button class="dialog-close" type="button" id="prompt-close" aria-label="Close">
+          <img src="assets/icons/close.png" alt="">
+        </button>
+      </div>
+      <div class="dialog-body">
+        <input id="prompt-input" type="text" maxlength="30" autocomplete="off">
+      </div>
+      <div class="dialog-foot">
+        <button class="btn-cancel" type="button" id="prompt-cancel">Cancel</button>
+        <button class="create-btn" type="button" id="prompt-ok">
+          <span>OK</span>
+          <img src="assets/icons/check.png" alt="">
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/lib/blockly/blockly_compressed.js"></script>
+<script src="assets/lib/blockly/blocks_compressed.js"></script>
+<script src="assets/lib/blockly/javascript_compressed.js"></script>
+<script src="assets/lib/blockly/msg/en.js"></script>
+<script src="js/common.js"></script>
+<script src="js/m15w.js"></script>
+<script src="js/home.js"></script>
+<script src="js/engine/images.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/engine/font.js"></script>
+<script src="js/engine/engine.js"></script>
+<script src="js/blocks/definitions.js"></script>
+<script src="js/blocks/generators.js"></script>
+<script src="js/blocks/workspace.js"></script>
+<script src="js/assets-panel.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/simulator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
